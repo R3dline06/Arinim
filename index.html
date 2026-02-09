@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Für Arin Murad ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --pink2: #ff8fa3;
+            --bg1: #fff1f6;
+            --bg2: #f3edff;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: Quicksand,sans-serif;
+            background: radial-gradient(900px 700px at 10% 90%, #e8d5ffcc, transparent 55%), radial-gradient(800px 650px at 90% 10%, #ffc2d1cc, transparent 55%), linear-gradient(180deg,var(--bg1),var(--bg2));
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            width: min(420px,94vw);
+            background: rgba(255,255,255,.75);
+            backdrop-filter: blur(18px);
+            border-radius: 36px;
+            padding: 22px;
+            text-align: center;
+            box-shadow: 0 30px 70px rgba(255,77,109,.2);
+            position: relative;
+            z-index: 5;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .2em;
+            color: #ff4d6db0
+        }
+
+        .music {
+            background: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 14px;
+            font-weight: 900;
+            cursor: pointer
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: white;
+            margin: 16px auto;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 16px 40px rgba(255,77,109,.25)
+        }
+
+            .avatar span {
+                font-size: 70px
+            }
+
+        h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 900
+        }
+
+        .name {
+            display: block;
+            font-family: Dancing Script,cursive;
+            font-size: 42px;
+            color: var(--pink)
+        }
+
+        .lead {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6
+        }
+
+        .question {
+            font-weight: 900;
+            font-size: 18px;
+            margin: 16px 0
+        }
+
+        .controls {
+            position: relative;
+            padding-bottom: 80px;
+            min-height: 210px;
+        }
+
+        .yes {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 900;
+            color: white;
+            background: linear-gradient(135deg,var(--pink2),var(--pink));
+            box-shadow: 0 18px 40px rgba(255,77,109,.25);
+            transition: .2s
+        }
+
+        #noBtn {
+            position: absolute;
+            left: 50%;
+            bottom: 12px;
+            transform: translate(-50%,0);
+            background: white;
+            border: 1px dashed #ff4d6d90;
+            padding: 12px 18px;
+            border-radius: 999px;
+            font-weight: 900;
+            color: #ff4d6d;
+            cursor: pointer;
+            transition: .25s cubic-bezier(.2,.9,.2,1);
+            box-shadow: 0 10px 22px rgba(255,77,109,.15)
+        }
+
+        /* flying hearts */
+        .heart {
+            position: absolute;
+            font-size: 18px;
+            animation: fly 5s linear forwards;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        @keyframes fly {
+            0% {
+                transform: translateY(100vh) scale(.7);
+                opacity: 0
+            }
+
+            10% {
+                opacity: 1
+            }
+
+            100% {
+                transform: translateY(-120vh) scale(1.2);
+                opacity: 0
+            }
+        }
+
+        .big-heart {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%,-50%) scale(.1);
+            font-size: 320px;
+            opacity: 0;
+            transition: .9s cubic-bezier(.19,1,.22,1);
+            z-index: 9999
+        }
+
+            .big-heart.show {
+                opacity: 1;
+                transform: translate(-50%,-50%) scale(1.2)
+            }
+    </style>
+</head>
+
+<body>
+
+    <div class="card" id="card">
+        <div class="top">
+            <div>Valentine’s Special</div>
+            <button id="musicBtn" class="music">🔊</button>
+        </div>
+
+        <div class="avatar"><span>🧸</span></div>
+
+        <h1>Liebe <span class="name">Arin Murad</span></h1>
+
+        <p class="lead">
+            Ich habe eine ultra geheime Frage 😳💗<br>
+        </p>
+
+        <div class="question">
+            Willst du mein Valentin sein? ❤️
+        </div>
+
+        <div class="controls">
+            <button id="yesBtn" class="yes">JA, ICH WILL! 🌹</button>
+            <button id="noBtn">Nein 😅</button>
+        </div>
+    </div>
+
+    <audio id="music" loop>
+        <source src="Where-Is-My-Husband.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const music = document.getElementById("music")
+        const musicBtn = document.getElementById("musicBtn")
+        const noBtn = document.getElementById("noBtn")
+        const yesBtn = document.getElementById("yesBtn")
+        const card = document.getElementById("card")
+
+        let musicOn = false
+        let pos = { x: 0, y: 0 }
+        let dodges = 0
+
+        async function startMusic() {
+            try { await music.play(); musicOn = true; musicBtn.textContent = "🔊" }
+            catch { }
+        }
+        musicBtn.onclick = () => musicOn ? (music.pause(), musicOn = false, musicBtn.textContent = "🔇") : startMusic()
+        window.addEventListener("load", startMusic)
+        window.addEventListener("pointerdown", startMusic, { once: true })
+
+        function clamp(n, min, max) { return Math.max(min, Math.min(max, n)) }
+
+        function dodge() {
+            const c = card.getBoundingClientRect()
+            const b = noBtn.getBoundingClientRect()
+            const limX = (c.width - b.width) / 2 - 20
+            const limY = 170
+
+            let tx = (Math.random() * 2 - 1) * limX
+            let ty = -Math.random() * limY
+
+            if (Math.hypot(tx - pos.x, ty - pos.y) < 70) {
+                tx = (Math.random() * 2 - 1) * limX
+                ty = -Math.random() * limY
+            }
+
+            pos = { x: tx, y: ty }
+            noBtn.style.transform = `translate(calc(-50% + ${tx}px),${ty}px)`
+
+            dodges++
+            yesBtn.style.transform = `scale(${Math.min(1 + dodges * .07, 1.7)})`
+
+            if (dodges === 5) noBtn.textContent = "Okay okay 😭💘"
+            if (dodges === 10) {
+                noBtn.textContent = "JA 😍❤️"
+                noBtn.onclick = accept
+            }
+        }
+
+        noBtn.onmouseenter = dodge
+        noBtn.onclick = dodge
+        noBtn.ontouchstart = e => { e.preventDefault(); dodge() }
+
+        function accept() {
+            const h = document.createElement("div")
+            h.className = "big-heart"
+            h.textContent = "❤️"
+            document.body.appendChild(h)
+            requestAnimationFrame(() => h.classList.add("show"))
+            setTimeout(() => location.href = "celebration.html", 900)
+        }
+        yesBtn.onclick = accept
+
+        /* continuous hearts */
+        setInterval(() => {
+            const h = document.createElement("div")
+            h.className = "heart"
+            h.textContent = Math.random() > .5 ? "❤️" : "💖"
+            h.style.left = Math.random() * 100 + "vw"
+            h.style.fontSize = 14 + Math.random() * 20 + "px"
+            h.style.animationDuration = 4 + Math.random() * 3 + "s"
+            document.body.appendChild(h)
+            setTimeout(() => h.remove(), 7000)
+        }, 350)
+    </script>
+</body>
+</html>

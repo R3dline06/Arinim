@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+    <title>Arin Murad & Ali Forever ❤️</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --pink2: #ff8fa3;
+            --bg1: #fff1f6;
+            --bg2: #f3edff;
+            --glass: rgba(255,255,255,.72);
+            --stroke: rgba(255,255,255,.75);
+            --shadow: 0 24px 60px rgba(255, 77, 109, .18);
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+            min-height: 100vh;
+            background: radial-gradient(900px 700px at 12% 88%, rgba(232,213,255,.85), transparent 55%), radial-gradient(800px 650px at 88% 12%, rgba(255,194,209,.85), transparent 55%), linear-gradient(180deg,var(--bg1),var(--bg2));
+            overflow-x: hidden;
+            padding-bottom: 110px; /* nav için */
+        }
+
+        .handwriting {
+            font-family: 'Dancing Script',cursive;
+        }
+
+        .glass {
+            background: var(--glass);
+            border: 1px solid var(--stroke);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: var(--shadow);
+        }
+
+        /* yumuşak kalp atışı */
+        @keyframes heartbeat {
+            0%,100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.06)
+            }
+        }
+
+        .heart {
+            animation: heartbeat 1.6s ease-in-out infinite;
+        }
+
+        /* premium bottom bar */
+        .mobile-nav {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 18px;
+            width: min(520px, 92vw);
+            height: 74px;
+            border-radius: 26px;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            background: rgba(255,255,255,.82);
+            border: 1px solid rgba(255,255,255,.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 18px 55px rgba(17,24,39,.14);
+        }
+
+        .nav-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            font-size: 26px;
+            transition: transform .15s ease, filter .15s ease;
+            user-select: none;
+        }
+
+            .nav-btn:active {
+                transform: scale(0.92);
+                filter: brightness(.98);
+            }
+
+        /* toast */
+        .toast {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 18px;
+            z-index: 2000;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(255,255,255,.85);
+            border: 1px solid rgba(255,255,255,.8);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 14px 40px rgba(17,24,39,.10);
+            font-size: 12px;
+            color: rgba(17,24,39,.78);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s ease, transform .25s ease;
+        }
+
+            .toast.show {
+                opacity: 1;
+                transform: translateX(-50%) translateY(2px);
+            }
+
+        /* büyük emoji (hug) */
+        .big-emoji {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%,-50%) scale(.6);
+            z-index: 2500;
+            font-size: 92px;
+            opacity: 0;
+            transition: transform .3s ease, opacity .2s ease;
+            pointer-events: none;
+            filter: drop-shadow(0 18px 25px rgba(255,77,109,.18));
+        }
+
+            .big-emoji.show {
+                opacity: 1;
+                transform: translate(-50%,-50%) scale(1);
+            }
+    </style>
+</head>
+
+<body class="px-5 flex flex-col items-center">
+    <div id="toast" class="toast">🎵 Tippe auf „Musik“, um zu starten</div>
+
+    <!-- Header -->
+    <header class="w-full max-w-md mt-10 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mx-auto">
+            <span class="w-2 h-2 rounded-full" style="background:linear-gradient(135deg,var(--pink2),var(--pink));"></span>
+            <span class="text-[11px] font-extrabold tracking-[0.22em] uppercase text-pink-500/80">Celebration Mode</span>
+        </div>
+
+        <h1 class="mt-4 text-4xl font-black text-pink-500">
+            JUCHUUU! <span class="align-middle">❤️</span>
+        </h1>
+        <p class="mt-2 text-gray-500 font-bold uppercase tracking-widest text-[10px]">
+            Arin Murad & Ali – für immer
+        </p>
+    </header>
+
+    <!-- Content -->
+    <main class="w-full max-w-md space-y-6 mt-8">
+
+        <!-- Hero Card -->
+        <section class="glass rounded-[32px] p-6">
+            <div class="flex items-center justify-between">
+                <div class="text-left">
+                    <p class="text-[11px] font-extrabold tracking-[0.22em] uppercase text-gray-400">Du hast „Ja“ gesagt…</p>
+                    <h2 class="handwriting text-4xl text-pink-500 leading-none mt-1">Ich bin so glücklich!</h2>
+                    <p class="text-sm text-gray-500 mt-2 leading-relaxed">
+                        Das ist jetzt offiziell: <span class="font-bold text-gray-700">Wir</span> sind ein Team. ✨
+                    </p>
+                </div>
+
+                <button id="musicBtn"
+                        class="ml-3 shrink-0 px-4 py-3 rounded-2xl font-extrabold text-sm glass active:scale-[.98] transition"
+                        type="button"
+                        aria-label="Musik starten oder stoppen">
+                    🎵 Musik
+                </button>
+            </div>
+
+            <div class="mt-5 flex justify-center">
+                <div class="w-56 h-56 rounded-[28px] bg-white/70 border border-white/70 shadow-[0_18px_45px_rgba(255,77,109,.14)] grid place-items-center overflow-hidden">
+                    <img src="bear-hug2.webp" class="w-52 h-52 object-contain heart" alt="Hug">
+                </div>
+            </div>
+        </section>
+
+        <!-- Game -->
+        <section class="glass rounded-[32px] p-6 text-center" id="gameSection">
+            <h3 class="handwriting text-3xl text-gray-800 mb-2">Arin Murads Liebestest ✨</h3>
+            <p class="text-xs text-gray-500 mb-4">Kleine Frage, große Gefühle.</p>
+
+            <div id="gameContent" class="space-y-3">
+                <p class="text-sm font-bold text-gray-700">Wann haben wir uns das erste Mal getroffen?</p>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="wrongAns(this)"
+                            class="game-card bg-white/60 border border-white/70 px-3 py-4 rounded-2xl text-xs font-extrabold text-gray-600 active:scale-[.98] transition">
+                        10.31.2025 🙈
+                    </button>
+
+                    <button onclick="correctAns()"
+                            class="game-card bg-pink-500 text-white px-3 py-4 rounded-2xl text-xs font-extrabold shadow-[0_14px_30px_rgba(255,77,109,.22)] active:scale-[.98] transition">
+                        31.10.2025 ❤️
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Love Jar -->
+        <section onclick="openJar()"
+                 class="glass rounded-[32px] p-7 text-center cursor-pointer active:scale-[.99] transition border border-white/70">
+            <div class="text-5xl mb-2">🏺</div>
+            <h4 class="font-black text-gray-900 text-lg handwriting">Gründe, warum ich dich liebe</h4>
+            <p id="jarText" class="text-sm text-gray-500 italic mt-3 px-3 leading-relaxed">
+                Tippe auf das Glas, Arin Murad…
+            </p>
+            <p class="text-[11px] text-gray-400 mt-3">
+                (Jeder Tipp = ein neuer Grund ✨)
+            </p>
+        </section>
+
+        <!-- Love Meter -->
+        <section class="glass rounded-[32px] p-6">
+            <div class="flex justify-between items-end mb-3">
+                <span class="text-[11px] font-black text-gray-400 tracking-[0.22em] uppercase">Power of Love</span>
+                <span id="meterText" class="text-pink-500 font-black text-3xl">0%</span>
+            </div>
+
+            <div class="w-full h-4 bg-white/60 rounded-full overflow-hidden p-[2px] border border-white/70">
+                <div id="fill"
+                     class="h-full w-0 rounded-full transition-all duration-700 shadow-inner"
+                     style="background:linear-gradient(90deg,#ff8fa3,#ff4d6d,#ff0035);"></div>
+            </div>
+
+            <p class="text-[11px] text-gray-400 mt-3">
+                Tippe auf 💖 unten, um die Liebe zu laden.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="mobile-nav">
+        <button class="nav-btn" onclick="fillMeter()" aria-label="Love Meter">💖</button>
+        <button class="nav-btn" onclick="rain()" aria-label="Konfetti">🎉</button>
+        <button class="nav-btn" onclick="showHug()" aria-label="Umarmung">🫂</button>
+        <button class="nav-btn" onclick="location.reload()" aria-label="Neu laden">🔄</button>
+    </nav>
+
+    <!-- Audio (autoplay yok; mobilde engellenir) -->
+    <audio id="bgMusic" preload="auto" loop>
+        <source src="Cupid.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const toast = document.getElementById('toast');
+
+        function showToast(text) {
+            toast.textContent = text;
+            toast.classList.add('show');
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+
+        // Confetti
+        function rain() {
+            confetti({
+                particleCount: 160,
+                spread: 70,
+                origin: { y: 0.7 },
+                scalar: 1.0,
+                colors: ['#ff4d6d', '#ff8fa3', '#ffffff']
+            });
+        }
+
+        // start confetti + hint
+        window.addEventListener('load', () => {
+            rain();
+            showToast('🎉 Willkommen im Celebration Mode!');
+            setTimeout(() => showToast('🎵 Tippe auf „Musik“, um zu starten'), 1200);
+        });
+
+        // Music (mobil uyumlu)
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        let musicOn = false;
+
+        music.volume = 0.45;
+
+        async function startMusic() {
+            try {
+                await music.play();
+                musicOn = true;
+                musicBtn.textContent = "🔊 Läuft";
+                showToast("🔊 Musik läuft");
+            } catch (e) {
+                musicOn = false;
+                musicBtn.textContent = "🎵 Musik";
+                showToast("⚠️ Tippe nochmal – dein Browser blockiert Autoplay");
+            }
+        }
+        function stopMusic() {
+            music.pause();
+            musicOn = false;
+            musicBtn.textContent = "🎵 Musik";
+            showToast("🔇 Musik aus");
+        }
+
+        musicBtn.addEventListener('click', async () => {
+            if (!musicOn) await startMusic();
+            else stopMusic();
+        });
+
+        // İlk kullanıcı etkileşiminde de dene
+        window.addEventListener('pointerdown', async () => {
+            if (!musicOn) await startMusic();
+        }, { once: true });
+
+        // Game
+        function wrongAns(btn) {
+            btn.animate(
+                [{ transform: 'translateX(0px)' }, { transform: 'translateX(10px)' }, { transform: 'translateX(0px)' }],
+                { duration: 220, easing: 'ease-out' }
+            );
+            btn.classList.add('ring-2', 'ring-red-300', 'text-red-400');
+            setTimeout(() => btn.classList.remove('ring-2', 'ring-red-300', 'text-red-400'), 700);
+        }
+
+        function correctAns() {
+            rain();
+            document.getElementById('gameContent').innerHTML = `
+            <div class="text-pink-500 font-black text-2xl animate-bounce">RICHTIG! ❤️</div>
+            <p class="text-sm text-gray-500 mt-2">Arin Murad kennt uns am besten. ✨</p>
+            <button onclick="rain()" class="mt-4 px-4 py-3 rounded-2xl font-extrabold text-sm text-white"
+              style="background:linear-gradient(135deg,#ff8fa3,#ff4d6d); box-shadow:0 14px 30px rgba(255,77,109,.22);">
+              Nochmal Konfetti 🎉
+            </button>
+          `;
+            showToast("✅ Perfekt!");
+        }
+
+        // Love Jar
+        const reasons = [
+            "Dein Lächeln bringt die Sonne raus ☀️",
+            "Arin Murad, du hast das reinste Herz ❤️",
+            "Wie du mich ansiehst, ist alles ✨",
+            "Du bist mein Ruhepol 🧸",
+            "Deine Klugheit fasziniert mich jeden Tag 🧠",
+            "Du bist einfach mein Ein und Alles 💫",
+            "Mit dir fühlt sich alles richtig an 🌙",
+            "Du machst sogar kleine Momente groß 💖"
+        ];
+
+        function openJar() {
+            const msg = reasons[(Math.random() * reasons.length) | 0];
+            const jarText = document.getElementById('jarText');
+            jarText.textContent = msg;
+            jarText.classList.remove('text-gray-500', 'italic');
+            jarText.classList.add('text-pink-600', 'font-bold');
+            rain();
+            showToast("🏺 Neuer Grund freigeschaltet!");
+        }
+
+        // Love Meter
+        let loveP = 0;
+        function fillMeter() {
+            if (loveP < 100) {
+                loveP += 20;
+                document.getElementById('fill').style.width = loveP + '%';
+                document.getElementById('meterText').textContent = loveP + '%';
+                showToast("💖 Liebe geladen: " + loveP + "%");
+
+                if (loveP >= 100) {
+                    document.getElementById('meterText').innerHTML = '∞';
+                    rain();
+                    setTimeout(() => showToast("∞ Unsere Liebe ist jetzt UNENDLICH! ❤️"), 450);
+                }
+            } else {
+                rain();
+                showToast("∞ Schon unendlich!");
+            }
+        }
+
+        // Hug
+        function showHug() {
+            rain();
+            const hug = document.createElement('div');
+            hug.className = 'big-emoji';
+            hug.textContent = "🤗";
+            document.body.appendChild(hug);
+            requestAnimationFrame(() => hug.classList.add('show'));
+            setTimeout(() => hug.classList.remove('show'), 900);
+            setTimeout(() => hug.remove(), 1200);
+            showToast("🫂 Umarmung aktiviert!");
+        }
+    </script>
+</body>
+</html>
